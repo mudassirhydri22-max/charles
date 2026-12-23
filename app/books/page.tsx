@@ -11,23 +11,15 @@ export default function BooksPage() {
   const { data } = useAuthorData()
   const { books } = data
 
-  const [activeFilter, setActiveFilter] = useState<'all' | 'available' | 'upcoming'>('all')
   const [searchQuery, setSearchQuery] = useState('')
 
-  const filteredBooks = books.filter((book) => {
-    const matchesFilter =
-      activeFilter === 'all' ||
-      (activeFilter === 'available' && book.status.toLowerCase().includes('available')) ||
-      (activeFilter === 'upcoming' && book.status.toLowerCase().includes('upcoming'))
-
-    const matchesSearch =
+  const filteredBooks = books.filter(
+    (book) =>
       searchQuery.trim() === '' ||
       book.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       book.shortDescription.toLowerCase().includes(searchQuery.toLowerCase()) ||
       book.series.toLowerCase().includes(searchQuery.toLowerCase())
-
-    return matchesFilter && matchesSearch
-  })
+  )
 
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-gold selection:text-primary-foreground">
@@ -68,41 +60,10 @@ export default function BooksPage() {
         <section className="border-b border-border/40 bg-card py-6">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-6 md:px-12">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              {/* Category Filter Buttons */}
               <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveFilter('all')}
-                  className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
-                    activeFilter === 'all'
-                      ? 'bg-ink text-primary-foreground shadow'
-                      : 'bg-parchment text-ink hover:bg-gold/20'
-                  }`}
-                >
+                <span className="rounded-full bg-ink px-4 py-2 text-xs font-bold uppercase tracking-wider text-primary-foreground shadow">
                   All Books ({books.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveFilter('available')}
-                  className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
-                    activeFilter === 'available'
-                      ? 'bg-ink text-primary-foreground shadow'
-                      : 'bg-parchment text-ink hover:bg-gold/20'
-                  }`}
-                >
-                  Available Now ({books.filter((b) => b.status.toLowerCase().includes('available')).length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveFilter('upcoming')}
-                  className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
-                    activeFilter === 'upcoming'
-                      ? 'bg-ink text-primary-foreground shadow'
-                      : 'bg-parchment text-ink hover:bg-gold/20'
-                  }`}
-                >
-                  Upcoming Sequels ({books.filter((b) => b.status.toLowerCase().includes('upcoming')).length})
-                </button>
+                </span>
               </div>
 
               {/* Search input */}
@@ -129,13 +90,10 @@ export default function BooksPage() {
                 <p className="mt-3 font-serif text-lg text-ink">No books matched your criteria</p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setActiveFilter('all')
-                    setSearchQuery('')
-                  }}
+                  onClick={() => setSearchQuery('')}
                   className="mt-4 text-xs font-bold uppercase tracking-wider text-gold hover:underline"
                 >
-                  Reset search & filters
+                  Reset search
                 </button>
               </div>
             ) : (
