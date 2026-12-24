@@ -54,6 +54,39 @@ function newId(): string {
   return Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
 }
 
+/**
+ * The Trail Rendezvous (book-3) went on sale on Amazon on Dec 22, 2026.
+ * While its stored record still says "Upcoming sequel", show it as released.
+ * Once the book is saved in the admin panel, the stored values are used as-is.
+ */
+const RENDEZVOUS_RELEASE: Partial<Book> = {
+  status: 'Available now',
+  amazonUrl: 'https://www.amazon.com/dp/B0HXCM19LT',
+  isbn: 'B0HXCM19LT',
+  pageCount: 209,
+  publicationDate: '2026',
+}
+
+function tidyReleaseText(text: string): string {
+  return (text || '')
+    .replace(/\bhighly anticipated\s+/i, '')
+    .replace(/\s*Available soon for pre-order and release\.?/i, '')
+    .trim()
+}
+
+function withReleasedBooks(books: Book[]): Book[] {
+  return books.map((b) =>
+    b.id === 'book-3' && b.status === 'Upcoming sequel'
+      ? {
+          ...b,
+          ...RENDEZVOUS_RELEASE,
+          shortDescription: tidyReleaseText(b.shortDescription),
+          fullDescription: tidyReleaseText(b.fullDescription),
+        }
+      : b
+  )
+}
+
 /** Ensure the Firestore site/config document exists, seeding defaults if not */
 async function ensureSiteDoc(): Promise<void> {
   const ref = doc(db, SITE_DOC_PATH)
@@ -92,7 +125,7 @@ export function AuthorProvider({ children }: { children: React.ReactNode }) {
                 ...prev,
                 author: { ...DEFAULT_AUTHOR_DATA.author, ...(d.author || {}) },
                 series: { ...DEFAULT_AUTHOR_DATA.series, ...(d.series || {}) },
-                books: Array.isArray(d.books) && d.books.length > 0 ? d.books : DEFAULT_AUTHOR_DATA.books,
+                books: withReleasedBooks(Array.isArray(d.books) && d.books.length > 0 ? d.books : DEFAULT_AUTHOR_DATA.books),
                 settings: { ...DEFAULT_AUTHOR_DATA.settings, ...(d.settings || {}) },
               }))
             }

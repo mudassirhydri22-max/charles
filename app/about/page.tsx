@@ -211,7 +211,7 @@ export default function AboutPage() {
                       Looking Forward
                     </h4>
                     <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                      With <em>The Trail Rendezvous</em> on the horizon, David continues to write daily from his home on the New Jersey Shore, eager to hear readers&apos; reviews and reactions.
+                      With <em>The Trail Rendezvous</em> now out, David continues to write daily from his home on the New Jersey Shore, eager to hear readers&apos; reviews and reactions.
                     </p>
                   </div>
                 </div>

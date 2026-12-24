@@ -145,7 +145,7 @@ export function Hero() {
                     </div>
                     <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 rounded-b-lg">
                       <p className="font-serif text-xs font-bold text-white truncate">{book3?.title || 'The Trail Rendezvous #3'}</p>
-                      <p className="text-[10px] text-amber-300 font-semibold">{book3?.status || 'Upcoming'}</p>
+                      <p className="text-[10px] text-emerald-300 font-semibold">{book3?.status || 'Available now'}</p>
                     </div>
                   </div>
                 </div>

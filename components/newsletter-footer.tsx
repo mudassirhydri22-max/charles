@@ -48,7 +48,7 @@ export function NewsletterFooter() {
                 Sign up for my Newsletter
               </h3>
               <p className="mt-3 max-w-lg text-sm leading-relaxed text-stone-300 sm:text-base">
-                Signup for news, upcoming releases like <em>The Trail Rendezvous</em>, and special offers directly from Charles David Tebbs.
+                Signup for news, new releases like <em>The Trail Rendezvous</em>, and special offers directly from Charles David Tebbs.
               </p>
             </div>
 
